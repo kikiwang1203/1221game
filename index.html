@@ -71,4 +71,1134 @@
       gap: 6px;
     }
     .hud-stage {
-      background: linear
+      background: linear-gradient(135deg, #FFF3CC, #FFE08A);
+      color: #8C3B0C;
+      font-size: 0.85rem;
+    }
+    .hud-btns {
+      display: flex;
+      gap: 6px;
+      pointer-events: auto;
+    }
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 2.5px solid #E8B14A;
+      background: rgba(255, 250, 240, 0.92);
+      font-size: 1.05rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+    }
+    .icon-btn:active { transform: scale(0.92); }
+
+    /* 手機跳咬按鈕 */
+    #jumpBtn {
+      position: absolute;
+      right: 16px;
+      bottom: 22px;
+      z-index: 12;
+      display: none;
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      border: 3.5px solid #FFF7D6;
+      background: radial-gradient(circle at 30% 30%, #FFCE54, #E86A2C);
+      color: #FFF;
+      font-family: inherit;
+      font-weight: 900;
+      font-size: 1.05rem;
+      box-shadow: 0 6px 16px rgba(122, 14, 24, 0.35);
+      cursor: pointer;
+      text-shadow: 0 2px 4px rgba(122, 14, 24, 0.45);
+    }
+    #jumpBtn:active { transform: scale(0.92); }
+
+    /* 遊戲中左下角可愛雲朵署名 */
+    #corner-credit {
+      position: absolute;
+      left: 50px;
+      bottom: 12px;
+      z-index: 10;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, rgba(240, 250, 255, 0.92), rgba(214, 238, 255, 0.92));
+      border: 2px solid #8CC6EC;
+      border-radius: 999px;
+      padding: 3px 11px 3px 7px;
+      pointer-events: none;
+      box-shadow: 0 3px 8px rgba(45, 90, 128, 0.18);
+    }
+    #corner-credit .mini-cloud {
+      width: 24px;
+      height: 20px;
+      animation: cloudBob 2.6s ease-in-out infinite;
+    }
+    #corner-credit .gold-name {
+      font-size: 0.82rem;
+      font-weight: 900;
+      color: #E3A61E;
+      letter-spacing: 0.8px;
+      text-shadow:
+        1.5px 0 0 #FFF, -1.5px 0 0 #FFF,
+        0 1.5px 0 #FFF, 0 -1.5px 0 #FFF,
+        1px 1px 0 #FFF, -1px -1px 0 #FFF,
+        1px -1px 0 #FFF, -1px 1px 0 #FFF,
+        0 2px 4px rgba(140, 92, 10, 0.25);
+    }
+
+    /* 覆蓋層（迪士尼可愛中國風封面 & 結算） */
+    .overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      overflow-y: auto;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(255, 215, 110, 0.28), transparent 45%),
+        radial-gradient(circle at 80% 20%, rgba(255, 170, 80, 0.24), transparent 45%),
+        linear-gradient(180deg, #6E0A16 0%, #9E1422 50%, #750B17 100%);
+    }
+    .overlay.hidden { display: none; }
+
+    /* 背景滿版可愛湯圓底紋 */
+    .bg-tangyuan-pattern {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.16;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' viewBox='0 0 90 90'%3E%3Cg%3E%3Ccircle cx='25' cy='25' r='13' fill='%23FFF7EC'/%3E%3Ccircle cx='21' cy='23' r='1.7' fill='%235A2D1A'/%3E%3Ccircle cx='29' cy='23' r='1.7' fill='%235A2D1A'/%3E%3Cpath d='M22 27 Q25 30 28 27' stroke='%235A2D1A' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='18' cy='26' r='2' fill='%23FF9EB5' opacity='0.7'/%3E%3Ccircle cx='32' cy='26' r='2' fill='%23FF9EB5' opacity='0.7'/%3E%3Ccircle cx='68' cy='64' r='12' fill='%23FFD2DC'/%3E%3Ccircle cx='64' cy='62' r='1.6' fill='%235A2D1A'/%3E%3Ccircle cx='72' cy='62' r='1.6' fill='%235A2D1A'/%3E%3Cpath d='M65 66 Q68 69 71 66' stroke='%235A2D1A' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    /* 搖曳紅燈籠 */
+    .lantern {
+      position: absolute;
+      top: -6px;
+      width: 54px;
+      height: 78px;
+      pointer-events: none;
+      transform-origin: top center;
+      animation: lanternSway 3.4s ease-in-out infinite;
+      z-index: 1;
+    }
+    .lantern.left { left: 16px; }
+    .lantern.right { right: 16px; animation-delay: -1.7s; }
+
+    @keyframes lanternSway {
+      0%, 100% { transform: rotate(-5deg); }
+      50% { transform: rotate(5deg); }
+    }
+    @keyframes cloudBob {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-3px) rotate(2deg); }
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    /* 童話宮廷感卡片 */
+    .card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 430px;
+      background:
+        radial-gradient(circle at top center, #FFFDF5 0%, #FFF5DC 100%);
+      border: 4px solid #F3C653;
+      outline: 3px solid #B81D2A;
+      border-radius: 26px;
+      padding: 18px 16px 14px;
+      text-align: center;
+      box-shadow: 0 14px 36px rgba(45, 5, 10, 0.5), inset 0 0 18px rgba(243, 198, 83, 0.25);
+    }
+
+    .bowl-hero {
+      width: 96px;
+      height: 76px;
+      margin: -4px auto 4px;
+      animation: floatSlow 2.8s ease-in-out infinite;
+    }
+
+    .festive-ribbon {
+      display: inline-block;
+      background: linear-gradient(135deg, #D92332, #A8101E);
+      color: #FFE999;
+      border: 2px solid #F6CE62;
+      border-radius: 999px;
+      padding: 4px 16px;
+      font-size: 0.92rem;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      box-shadow: 0 4px 10px rgba(140, 14, 24, 0.28);
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      font-weight: 900;
+      color: #B31B26;
+      letter-spacing: 2px;
+      text-shadow: 2px 2px 0 #FFE8A3;
+      margin-bottom: 10px;
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .mode-btn {
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFF4D2 100%);
+      border: 2.5px solid #EBB344;
+      border-radius: 18px;
+      padding: 10px 8px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.15s, box-shadow 0.15s;
+      box-shadow: 0 4px 10px rgba(176, 114, 24, 0.16);
+    }
+    .mode-btn:active { transform: scale(0.96); }
+    .mode-title {
+      font-size: 1rem;
+      font-weight: 900;
+      color: #A6261E;
+      margin-bottom: 3px;
+    }
+    .mode-desc {
+      font-size: 0.76rem;
+      color: #7A4B2A;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .mode-best {
+      display: inline-block;
+      background: #FFE8A3;
+      color: #8A4B08;
+      font-size: 0.74rem;
+      font-weight: 900;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .info-box {
+      background: rgba(255, 255, 255, 0.78);
+      border: 2px dashed #E5B96B;
+      border-radius: 14px;
+      padding: 8px 10px;
+      font-size: 0.78rem;
+      color: #6B3E22;
+      line-height: 1.55;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    /* 底部微笑小雲朵＋金色白邊「小雲老師製作」 */
+    .author-footer {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 2px dashed #EAD1A3;
+      display: flex;
+      justify-content: center;
+    }
+    .author-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #F5FBFF 0%, #D9EEFF 100%);
+      border: 2.5px solid #8CC6EC;
+      border-radius: 999px;
+      padding: 5px 16px 5px 11px;
+      box-shadow: 0 4px 10px rgba(105, 168, 212, 0.28);
+    }
+    .cloud-avatar {
+      width: 34px;
+      height: 27px;
+      flex-shrink: 0;
+      animation: cloudBob 2.6s ease-in-out infinite;
+    }
+    .author-gold-text {
+      font-size: 1.02rem;
+      font-weight: 900;
+      color: #E2A318;
+      letter-spacing: 1.5px;
+      text-shadow:
+        2px 0 0 #FFF, -2px 0 0 #FFF,
+        0 2px 0 #FFF, 0 -2px 0 #FFF,
+        1.5px 1.5px 0 #FFF, -1.5px -1.5px 0 #FFF,
+        1.5px -1.5px 0 #FFF, -1.5px 1.5px 0 #FFF,
+        0 3px 6px rgba(145, 95, 10, 0.25);
+    }
+
+    /* 結算畫面 */
+    #photoCanvas {
+      width: 100%;
+      max-width: 320px;
+      height: auto;
+      border-radius: 16px;
+      border: 3px solid #F3C653;
+      box-shadow: 0 6px 16px rgba(122, 14, 24, 0.22);
+      margin: 6px auto 8px;
+      display: block;
+    }
+    .flavor-stats {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .flavor-chip {
+      background: #FFF;
+      border: 1.5px solid #E8C078;
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #6B3E22;
+    }
+    .action-row {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+    .primary-btn {
+      flex: 1;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 2.5px solid #FFE8A3;
+      background: linear-gradient(135deg, #E23B2E, #B51822);
+      color: #FFF;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(181, 24, 34, 0.3);
+    }
+    .secondary-btn {
+      flex: 1;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 2.5px solid #EBB344;
+      background: #FFF9E6;
+      color: #8C3B0C;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+<div id="game-wrap">
+  <canvas id="gameCanvas"></canvas>
+
+  <!-- 遊戲中 HUD -->
+  <div id="hud">
+    <div class="hud-left">
+      <div class="hud-pill">📏 <span id="heightVal">100</span> cm</div>
+      <div class="hud-pill hud-stage" id="stageVal">🏠 溫馨客廳</div>
+    </div>
+    <div class="hud-right">
+      <div class="hud-pill" id="statusVal">⏱️ 60s</div>
+      <div class="hud-btns">
+        <button class="icon-btn" id="soundBtn" title="音效開關">🔊</button>
+        <button class="icon-btn" id="homeBtn" title="回首頁">🏠</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 手機跳咬按鈕 -->
+  <button id="jumpBtn">跳咬！</button>
+
+  <!-- 遊戲中左下角署名 -->
+  <div id="corner-credit">
+    <svg class="mini-cloud" viewBox="0 0 64 50" fill="none">
+      <path d="M16 42H48C54.6 42 60 36.8 60 30.4C60 24.6 55.6 19.8 49.9 19C48.3 10.5 40.9 4 32 4C23.5 4 16.4 9.9 14.5 17.9C8.6 18.7 4 23.7 4 29.8C4 36.5 9.4 42 16 42Z" fill="#FFFFFF" stroke="#6EB3E4" stroke-width="3.5"/>
+      <circle cx="25" cy="26" r="2.6" fill="#3B5B78"/>
+      <circle cx="39" cy="26" r="2.6" fill="#3B5B78"/>
+      <circle cx="20" cy="30" r="3" fill="#FFB2C6" opacity="0.8"/>
+      <circle cx="44" cy="30" r="3" fill="#FFB2C6" opacity="0.8"/>
+      <path d="M28 30.5Q32 34.5 36 30.5" stroke="#3B5B78" stroke-width="2.4" stroke-linecap="round"/>
+    </svg>
+    <span class="gold-name">小雲老師製作</span>
+  </div>
+
+  <!-- 開始封面（迪士尼可愛中國風） -->
+  <div id="startOverlay" class="overlay">
+    <div class="bg-tangyuan-pattern"></div>
+    <!-- 左右紅燈籠 -->
+    <svg class="lantern left" viewBox="0 0 60 90">
+      <line x1="30" y1="0" x2="30" y2="14" stroke="#F6CE62" stroke-width="3"/>
+      <rect x="20" y="13" width="20" height="6" rx="2" fill="#F6CE62"/>
+      <ellipse cx="30" cy="40" rx="22" ry="24" fill="#E32636" stroke="#F6CE62" stroke-width="2.5"/>
+      <ellipse cx="30" cy="40" rx="11" ry="24" fill="none" stroke="#F6CE62" stroke-width="1.6" opacity="0.7"/>
+      <rect x="20" y="61" width="20" height="6" rx="2" fill="#F6CE62"/>
+      <line x1="26" y1="67" x2="24" y2="85" stroke="#F6CE62" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="30" y1="67" x2="30" y2="88" stroke="#F6CE62" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="34" y1="67" x2="36" y2="85" stroke="#F6CE62" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+    <svg class="lantern right" viewBox="0 0 60 90">
+      <line x1="30" y1="0" x2="30" y2="14" stroke="#F6CE62" stroke-width="3"/>
+      <rect x="20" y="13" width="20" height="6" rx="2" fill="#F6CE62"/>
+      <ellipse cx="30" cy="40" rx="22" ry="24" fill="#E32636" stroke="#F6CE62" stroke-width="2.5"/>
+      <ellipse cx="30" cy="40" rx="11" ry="24" fill="none" stroke="#F6CE62" stroke-width="1.6" opacity="0.7"/>
+      <rect x="20" y="61" width="20" height="6" rx="2" fill="#F6CE62"/>
+      <line x1="26" y1="67" x2="24" y2="85" stroke="#F6CE62" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="30" y1="67" x2="30" y2="88" stroke="#F6CE62" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="34" y1="67" x2="36" y2="85" stroke="#F6CE62" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+
+    <div class="card">
+      <!-- 戴小瓜皮帽的可愛湯圓碗 -->
+      <svg class="bowl-hero" viewBox="0 0 120 92">
+        <path d="M40 16 Q44 8 40 2" stroke="#F6CE62" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M60 12 Q64 5 60 0" stroke="#F6CE62" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M80 16 Q84 8 80 2" stroke="#F6CE62" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <!-- 左粉湯圓 -->
+        <circle cx="38" cy="44" r="16" fill="#FFD1DC" stroke="#D88A9E" stroke-width="2"/>
+        <circle cx="33" cy="42" r="2" fill="#5A2D1A"/>
+        <circle cx="43" cy="42" r="2" fill="#5A2D1A"/>
+        <path d="M35 46 Q38 49 41 46" stroke="#5A2D1A" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        <!-- 右抹茶湯圓 -->
+        <circle cx="82" cy="44" r="16" fill="#CBE8A8" stroke="#8EB368" stroke-width="2"/>
+        <circle cx="77" cy="42" r="2" fill="#5A2D1A"/>
+        <circle cx="87" cy="42" r="2" fill="#5A2D1A"/>
+        <path d="M79 46 Q82 49 85 46" stroke="#5A2D1A" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        <!-- 中間主角白湯圓 + 紅金瓜皮帽 -->
+        <circle cx="60" cy="39" r="18" fill="#FFFDF8" stroke="#E0C39C" stroke-width="2"/>
+        <path d="M45 28 Q60 14 75 28 Z" fill="#D92332" stroke="#F6CE62" stroke-width="2"/>
+        <circle cx="60" cy="18" r="3.5" fill="#F6CE62"/>
+        <circle cx="54" cy="38" r="2.2" fill="#4A2512"/>
+        <circle cx="66" cy="38" r="2.2" fill="#4A2512"/>
+        <circle cx="49" cy="41" r="2.6" fill="#FF9EB5" opacity="0.75"/>
+        <circle cx="71" cy="41" r="2.6" fill="#FF9EB5" opacity="0.75"/>
+        <path d="M56 42 Q60 46 64 42" stroke="#4A2512" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <!-- 紅金聚寶碗 -->
+        <path d="M16 50 H104 C102 74 84 84 60 84 C36 84 18 74 16 50 Z" fill="#C91E2B" stroke="#F6CE62" stroke-width="3"/>
+        <path d="M24 58 Q60 66 96 58" stroke="#F6CE62" stroke-width="2" fill="none"/>
+        <rect x="44" y="82" width="32" height="7" rx="3" fill="#F6CE62"/>
+      </svg>
+
+      <div class="festive-ribbon">✨ 祝大家冬至快樂 ✨</div>
+      <h1>冬至湯圓長高高</h1>
+
+      <div class="mode-grid">
+        <button class="mode-btn" id="btnTimed">
+          <div class="mode-title">⏱️ 限時圓滿模式</div>
+          <div class="mode-desc">60秒衝刺最高身高</div>
+          <div class="mode-best">最高：<span id="bestTimed">100</span> cm</div>
+        </button>
+        <button class="mode-btn" id="btnEndless">
+          <div class="mode-title">❤️ 無盡大廚模式</div>
+          <div class="mode-desc">3顆愛心避開黑炭</div>
+          <div class="mode-best">最高：<span id="bestEndless">100</span> cm</div>
+        </button>
+      </div>
+
+      <div class="info-box">
+        🍡 6種湯圓：+12~24cm ｜ 🍯 桂花甜湯：+30cm +5秒/補心<br>
+        🌟 金色福氣湯圓：5秒湯圓雨 ｜ 🧊 冰塊減速 ｜ 🪨 黑炭扣時/扣心<br>
+        📱 左右拖曳移動，按右下角「跳咬！」空中吃 <b>+50%身高</b>！
+      </div>
+
+      <div class="author-footer">
+        <div class="author-pill">
+          <svg class="cloud-avatar" viewBox="0 0 64 50" fill="none">
+            <path d="M16 42H48C54.6 42 60 36.8 60 30.4C60 24.6 55.6 19.8 49.9 19C48.3 10.5 40.9 4 32 4C23.5 4 16.4 9.9 14.5 17.9C8.6 18.7 4 23.7 4 29.8C4 36.5 9.4 42 16 42Z" fill="#FFFFFF" stroke="#6EB3E4" stroke-width="3.5"/>
+            <circle cx="25" cy="26" r="2.6" fill="#3B5B78"/>
+            <circle cx="39" cy="26" r="2.6" fill="#3B5B78"/>
+            <circle cx="20" cy="30" r="3" fill="#FFB2C6" opacity="0.8"/>
+            <circle cx="44" cy="30" r="3" fill="#FFB2C6" opacity="0.8"/>
+            <path d="M28 30.5Q32 34.5 36 30.5" stroke="#3B5B78" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+          <span class="author-gold-text">小雲老師製作</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 結算畫面 -->
+  <div id="endOverlay" class="overlay hidden">
+    <div class="bg-tangyuan-pattern"></div>
+    <div class="card">
+      <div class="festive-ribbon" id="endBadge">🎉 長高破紀錄！ 🎉</div>
+      <canvas id="photoCanvas" width="360" height="270"></canvas>
+      <div class="flavor-stats" id="flavorStats"></div>
+      <div class="action-row">
+        <button class="primary-btn" id="btnReplay">🔄 再玩一次</button>
+        <button class="secondary-btn" id="btnBackMenu">🏠 回主選單</button>
+      </div>
+      <div class="author-footer">
+        <div class="author-pill">
+          <svg class="cloud-avatar" viewBox="0 0 64 50" fill="none">
+            <path d="M16 42H48C54.6 42 60 36.8 60 30.4C60 24.6 55.6 19.8 49.9 19C48.3 10.5 40.9 4 32 4C23.5 4 16.4 9.9 14.5 17.9C8.6 18.7 4 23.7 4 29.8C4 36.5 9.4 42 16 42Z" fill="#FFFFFF" stroke="#6EB3E4" stroke-width="3.5"/>
+            <circle cx="25" cy="26" r="2.6" fill="#3B5B78"/>
+            <circle cx="39" cy="26" r="2.6" fill="#3B5B78"/>
+            <circle cx="20" cy="30" r="3" fill="#FFB2C6" opacity="0.8"/>
+            <circle cx="44" cy="30" r="3" fill="#FFB2C6" opacity="0.8"/>
+            <path d="M28 30.5Q32 34.5 36 30.5" stroke="#3B5B78" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+          <span class="author-gold-text">小雲老師製作</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const canvas = document.getElementById('gameCanvas');
+  const ctx = canvas.getContext('2d');
+  const hud = document.getElementById('hud');
+  const heightVal = document.getElementById('heightVal');
+  const stageVal = document.getElementById('stageVal');
+  const statusVal = document.getElementById('statusVal');
+  const soundBtn = document.getElementById('soundBtn');
+  const homeBtn = document.getElementById('homeBtn');
+  const jumpBtn = document.getElementById('jumpBtn');
+  const cornerCredit = document.getElementById('corner-credit');
+  const startOverlay = document.getElementById('startOverlay');
+  const endOverlay = document.getElementById('endOverlay');
+  const bestTimedEl = document.getElementById('bestTimed');
+  const bestEndlessEl = document.getElementById('bestEndless');
+  const endBadge = document.getElementById('endBadge');
+  const flavorStats = document.getElementById('flavorStats');
+
+  let W = window.innerWidth, H = window.innerHeight;
+  function resize() {
+    W = window.innerWidth;
+    H = window.innerHeight;
+    canvas.width = W;
+    canvas.height = H;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  // Web Audio 合成音效
+  let soundOn = true;
+  let audioCtx = null;
+  function playTone(freq, type = 'sine', dur = 0.14, gainVal = 0.12) {
+    if (!soundOn) return;
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(freq * 1.35, audioCtx.currentTime + dur);
+      gain.gain.setValueAtTime(gainVal, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + dur);
+    } catch (e) {}
+  }
+
+  soundBtn.addEventListener('click', () => {
+    soundOn = !soundOn;
+    soundBtn.textContent = soundOn ? '🔊' : '🔇';
+  });
+
+  // 最高紀錄
+  let bestTimed = Number(localStorage.getItem('ty_best_timed') || 100);
+  let bestEndless = Number(localStorage.getItem('ty_best_endless') || 100);
+  function updateBestUI() {
+    bestTimedEl.textContent = bestTimed;
+    bestEndlessEl.textContent = bestEndless;
+  }
+  updateBestUI();
+
+  // 湯圓種類
+  const FLAVORS = [
+    { id: 'white', name: '原味白', color: '#FFFDF7', stroke: '#DFC7A7', add: 12 },
+    { id: 'pink', name: '粉紅草莓', color: '#FFC8D6', stroke: '#E08FA4', add: 14 },
+    { id: 'matcha', name: '抹茶', color: '#C6E59F', stroke: '#86B058', add: 16 },
+    { id: 'sesame', name: '黑芝麻', color: '#5A555C', stroke: '#343036', add: 18 },
+    { id: 'peanut', name: '花生', color: '#F3C77C', stroke: '#C9903E', add: 20 },
+    { id: 'taro', name: '紫薯', color: '#D3B5E8', stroke: '#9872B8', add: 24 }
+  ];
+
+  // 遊戲狀態
+  let state = 'menu';
+  let mode = 'timed';
+  let heightCm = 100;
+  let timeLeft = 60;
+  let hearts = 3;
+  let combo = 0;
+  let rainTimer = 0;
+  let frostTimer = 0;
+  let shakeTimer = 0;
+  let spawnAcc = 0;
+  let lastTs = 0;
+  let eatenCounts = {};
+
+  const player = {
+    x: W / 2,
+    targetX: W / 2,
+    vy: 0,
+    jumpY: 0,
+    mouthOpen: 0
+  };
+  let items = [];
+  let floats = [];
+  let keys = {};
+
+  function getStage(cm) {
+    if (cm >= 3500) return { name: '🌙 繁星與月亮', top: '#0B1033', bot: '#252B6B' };
+    if (cm >= 1200) return { name: '☁️ 摸到白雲', top: '#5AB2F5', bot: '#C7ECFF' };
+    if (cm >= 500) return { name: '🦒 超過長頸鹿', top: '#87CEFA', bot: '#FFF0C2' };
+    if (cm >= 300) return { name: '🏠 衝破屋頂', top: '#FFA878', bot: '#FFE4B5' };
+    return { name: '🛋️ 溫馨客廳', top: '#FFE8C8', bot: '#F7C99B' };
+  }
+
+  function startGame(selectedMode) {
+    mode = selectedMode;
+    state = 'playing';
+    heightCm = 100;
+    timeLeft = 60;
+    hearts = 3;
+    combo = 0;
+    rainTimer = 0;
+    frostTimer = 0;
+    shakeTimer = 0;
+    spawnAcc = 0;
+    items = [];
+    floats = [];
+    eatenCounts = {};
+    FLAVORS.forEach(f => eatenCounts[f.id] = 0);
+    player.x = W / 2;
+    player.targetX = W / 2;
+    player.vy = 0;
+    player.jumpY = 0;
+    player.mouthOpen = 0;
+
+    startOverlay.classList.add('hidden');
+    endOverlay.classList.add('hidden');
+    hud.style.display = 'flex';
+    jumpBtn.style.display = 'block';
+    cornerCredit.style.display = 'inline-flex';
+    lastTs = performance.now();
+    playTone(520, 'triangle', 0.18, 0.14);
+  }
+
+  function triggerJump() {
+    if (state !== 'playing') return;
+    if (player.jumpY === 0) {
+      player.vy = -560;
+      playTone(440, 'sine', 0.12, 0.1);
+    }
+  }
+
+  // 控制事件
+  window.addEventListener('keydown', e => {
+    keys[e.code] = true;
+    if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') {
+      e.preventDefault();
+      triggerJump();
+    }
+  });
+  window.addEventListener('keyup', e => { keys[e.code] = false; });
+
+  canvas.addEventListener('pointerdown', e => {
+    if (state !== 'playing') return;
+    player.targetX = e.clientX;
+  });
+  canvas.addEventListener('pointermove', e => {
+    if (state !== 'playing') return;
+    if (e.buttons > 0 || e.pointerType === 'touch') {
+      player.targetX = e.clientX;
+    }
+  });
+  jumpBtn.addEventListener('pointerdown', e => {
+    e.stopPropagation();
+    triggerJump();
+  });
+
+  document.getElementById('btnTimed').addEventListener('click', () => startGame('timed'));
+  document.getElementById('btnEndless').addEventListener('click', () => startGame('endless'));
+  document.getElementById('btnReplay').addEventListener('click', () => startGame(mode));
+  function backToMenu() {
+    state = 'menu';
+    hud.style.display = 'none';
+    jumpBtn.style.display = 'none';
+    cornerCredit.style.display = 'none';
+    endOverlay.classList.add('hidden');
+    startOverlay.classList.remove('hidden');
+    updateBestUI();
+  }
+  homeBtn.addEventListener('click', backToMenu);
+  document.getElementById('btnBackMenu').addEventListener('click', backToMenu);
+
+  function spawnItem() {
+    const x = 60 + Math.random() * (W - 120);
+    const speedBase = 175 + Math.min(220, heightCm * 0.045);
+    const r = Math.random();
+    if (rainTimer > 0) {
+      const f = FLAVORS[Math.floor(Math.random() * FLAVORS.length)];
+      items.push({ kind: 'tangyuan', flavor: f, x, y: -30, vy: speedBase * 1.15, r: 22 });
+      return;
+    }
+    if (r < 0.06) {
+      items.push({ kind: 'gold', x, y: -30, vy: speedBase * 1.1, r: 24 });
+    } else if (r < 0.12) {
+      items.push({ kind: 'soup', x, y: -30, vy: speedBase * 0.95, r: 23 });
+    } else if (r < 0.21) {
+      items.push({ kind: 'ice', x, y: -30, vy: speedBase * 1.05, r: 21 });
+    } else if (r < 0.31) {
+      items.push({ kind: 'coal', x, y: -30, vy: speedBase * 1.15, r: 21 });
+    } else {
+      const f = FLAVORS[Math.floor(Math.random() * FLAVORS.length)];
+      items.push({ kind: 'tangyuan', flavor: f, x, y: -30, vy: speedBase, r: 22 });
+    }
+  }
+
+  function addFloat(text, x, y, color = '#FFF') {
+    floats.push({ text, x, y, color, life: 1.0 });
+  }
+
+  function finishGame() {
+    state = 'ended';
+    hud.style.display = 'none';
+    jumpBtn.style.display = 'none';
+    cornerCredit.style.display = 'none';
+
+    let isRecord = false;
+    if (mode === 'timed' && heightCm > bestTimed) {
+      bestTimed = heightCm;
+      localStorage.setItem('ty_best_timed', bestTimed);
+      isRecord = true;
+    } else if (mode === 'endless' && heightCm > bestEndless) {
+      bestEndless = heightCm;
+      localStorage.setItem('ty_best_endless', bestEndless);
+      isRecord = true;
+    }
+    endBadge.textContent = isRecord ? '🏆 恭喜長高破紀錄！ 🏆' : '✨ 祝大家冬至快樂！ ✨';
+
+    flavorStats.innerHTML = '';
+    FLAVORS.forEach(f => {
+      const cnt = eatenCounts[f.id] || 0;
+      if (cnt > 0) {
+        const chip = document.createElement('span');
+        chip.className = 'flavor-chip';
+        chip.textContent = `${f.name} ×${cnt}`;
+        flavorStats.appendChild(chip);
+      }
+    });
+    if (!flavorStats.children.length) {
+      flavorStats.innerHTML = '<span class="flavor-chip">下次多吃幾顆湯圓喔 🍡</span>';
+    }
+
+    drawCommemorativePhoto();
+    endOverlay.classList.remove('hidden');
+    playTone(660, 'triangle', 0.28, 0.14);
+  }
+
+  // 繪製結算冬至身高紀念照賀卡
+  function drawCommemorativePhoto() {
+    const pc = document.getElementById('photoCanvas');
+    const pctx = pc.getContext('2d');
+    const pw = pc.width, ph = pc.height;
+    const st = getStage(heightCm);
+
+    const grad = pctx.createLinearGradient(0, 0, 0, ph);
+    grad.addColorStop(0, st.top);
+    grad.addColorStop(1, st.bot);
+    pctx.fillStyle = grad;
+    pctx.fillRect(0, 0, pw, ph);
+
+    // 地面
+    pctx.fillStyle = '#89C468';
+    pctx.fillRect(0, ph - 44, pw, 44);
+
+    // 小房子對比
+    pctx.fillStyle = '#FFF3DC';
+    pctx.fillRect(36, ph - 90, 56, 46);
+    pctx.fillStyle = '#D93B32';
+    pctx.beginPath();
+    pctx.moveTo(28, ph - 90);
+    pctx.lineTo(64, ph - 120);
+    pctx.lineTo(100, ph - 90);
+    pctx.closePath();
+    pctx.fill();
+
+    // 主角拉長身體
+    const bodyH = Math.min(130, 32 + (heightCm - 100) * 0.05);
+    const cx = pw * 0.52;
+    const baseY = ph - 44;
+    pctx.fillStyle = '#E64B3C';
+    pctx.fillRect(cx - 16, baseY - bodyH, 32, bodyH);
+    pctx.fillStyle = '#FFE394';
+    for (let y = baseY - 12; y > baseY - bodyH; y -= 14) {
+      pctx.fillRect(cx - 16, y, 32, 5);
+    }
+    // 頭與冬至毛帽
+    const headY = baseY - bodyH - 18;
+    pctx.fillStyle = '#FFE2C6';
+    pctx.beginPath();
+    pctx.arc(cx, headY, 20, 0, Math.PI * 2);
+    pctx.fill();
+    pctx.fillStyle = '#D92332';
+    pctx.beginPath();
+    pctx.arc(cx, headY - 6, 20, Math.PI, 0);
+    pctx.fill();
+    pctx.fillStyle = '#FFF';
+    pctx.beginPath();
+    pctx.arc(cx, headY - 26, 6, 0, Math.PI * 2);
+    pctx.fill();
+    // 微笑臉
+    pctx.fillStyle = '#4A2512';
+    pctx.beginPath();
+    pctx.arc(cx - 6, headY - 1, 2.3, 0, Math.PI * 2);
+    pctx.arc(cx + 6, headY - 1, 2.3, 0, Math.PI * 2);
+    pctx.fill();
+    pctx.strokeStyle = '#4A2512';
+    pctx.lineWidth = 2;
+    pctx.beginPath();
+    pctx.arc(cx, headY + 3, 5, 0.1 * Math.PI, 0.9 * Math.PI);
+    pctx.stroke();
+
+    // 賀卡標題橫幅
+    pctx.fillStyle = 'rgba(181, 24, 34, 0.92)';
+    pctx.fillRect(0, 0, pw, 36);
+    pctx.fillStyle = '#FFE999';
+    pctx.font = '900 16px "Zen Maru Gothic", sans-serif';
+    pctx.textAlign = 'center';
+    pctx.fillText('✨ 祝大家冬至快樂！ ✨', pw / 2, 24);
+
+    // 身高標牌
+    pctx.fillStyle = 'rgba(255, 250, 235, 0.94)';
+    pctx.fillRect(pw - 132, 52, 118, 52);
+    pctx.strokeStyle = '#EBB344';
+    pctx.lineWidth = 2.5;
+    pctx.strokeRect(pw - 132, 52, 118, 52);
+    pctx.fillStyle = '#8C3B0C';
+    pctx.font = '900 12px "Zen Maru Gothic", sans-serif';
+    pctx.fillText('最終冬至身高', pw - 73, 71);
+    pctx.fillStyle = '#C91E2B';
+    pctx.font = '900 20px "Zen Maru Gothic", sans-serif';
+    pctx.fillText(`${heightCm} cm`, pw - 73, 95);
+
+    // 右下角微笑小雲朵＋金色白邊「小雲老師製作」
+    pctx.fillStyle = 'rgba(235, 248, 255, 0.94)';
+    pctx.beginPath();
+    pctx.roundRect(pw - 150, ph - 34, 140, 26, 13);
+    pctx.fill();
+    pctx.strokeStyle = '#8CC6EC';
+    pctx.lineWidth = 2;
+    pctx.stroke();
+    // 迷你雲朵
+    pctx.fillStyle = '#FFF';
+    pctx.beginPath();
+    pctx.arc(pw - 132, ph - 21, 7, 0, Math.PI * 2);
+    pctx.arc(pw - 125, ph - 23, 8, 0, Math.PI * 2);
+    pctx.arc(pw - 118, ph - 20, 6, 0, Math.PI * 2);
+    pctx.fill();
+    // 金色白邊字
+    pctx.font = '900 13px "Zen Maru Gothic", sans-serif';
+    pctx.textAlign = 'left';
+    pctx.lineWidth = 3.5;
+    pctx.strokeStyle = '#FFFFFF';
+    pctx.strokeText('小雲老師製作', pw - 106, ph - 16);
+    pctx.fillStyle = '#E2A318';
+    pctx.fillText('小雲老師製作', pw - 106, ph - 16);
+  }
+
+  function update(dt) {
+    if (state !== 'playing') return;
+
+    if (mode === 'timed') {
+      timeLeft -= dt;
+      if (timeLeft <= 0) {
+        timeLeft = 0;
+        finishGame();
+        return;
+      }
+      statusVal.textContent = `⏱️ ${Math.ceil(timeLeft)}s`;
+    } else {
+      statusVal.textContent = '❤️'.repeat(Math.max(0, hearts)) || '💔';
+    }
+
+    if (rainTimer > 0) rainTimer = Math.max(0, rainTimer - dt);
+    if (frostTimer > 0) frostTimer = Math.max(0, frostTimer - dt);
+    if (shakeTimer > 0) shakeTimer = Math.max(0, shakeTimer - dt);
+    if (player.mouthOpen > 0) player.mouthOpen = Math.max(0, player.mouthOpen - dt * 4);
+
+    // 鍵盤與平滑移動
+    const moveSpeed = frostTimer > 0 ? 220 : 460;
+    if (keys['ArrowLeft'] || keys['KeyA']) player.targetX -= moveSpeed * dt;
+    if (keys['ArrowRight'] || keys['KeyD']) player.targetX += moveSpeed * dt;
+    player.targetX = Math.max(46, Math.min(W - 46, player.targetX));
+    const lerp = frostTimer > 0 ? 5 : 14;
+    player.x += (player.targetX - player.x) * Math.min(1, lerp * dt);
+
+    // 跳躍物理
+    if (player.jumpY < 0 || player.vy !== 0) {
+      player.jumpY += player.vy * dt;
+      player.vy += 1500 * dt;
+      if (player.jumpY >= 0) {
+        player.jumpY = 0;
+        player.vy = 0;
+      }
+    }
+
+    // 生成物品
+    const spawnInterval = rainTimer > 0 ? 0.18 : Math.max(0.32, 0.72 - heightCm * 0.00012);
+    spawnAcc += dt;
+    while (spawnAcc >= spawnInterval) {
+      spawnAcc -= spawnInterval;
+      spawnItem();
+    }
+
+    // 計算主角頭部位置
+    const bodyVisualH = Math.min(H * 0.42, 60 + (heightCm - 100) * 0.12);
+    const headY = H - 36 - bodyVisualH - 26 + player.jumpY;
+
+    // 更新掉落物與碰撞
+    for (let i = items.length - 1; i >= 0; i--) {
+      const it = items[i];
+      it.y += it.vy * dt;
+
+      const dx = it.x - player.x;
+      const dy = it.y - headY;
+      const dist = Math.hypot(dx, dy);
+      if (dist < 110 && it.kind !== 'coal' && it.kind !== 'ice') {
+        player.mouthOpen = 1;
+      }
+
+      if (dist < it.r + 28) {
+        const isAir = player.jumpY < -14;
+        if (it.kind === 'tangyuan') {
+          const gain = Math.round(it.flavor.add * (isAir ? 1.5 : 1));
+          heightCm += gain;
+          combo++;
+          eatenCounts[it.flavor.id] = (eatenCounts[it.flavor.id] || 0) + 1;
+          addFloat(isAir ? `空中咬！+${gain}cm` : `+${gain}cm`, it.x, it.y, isAir ? '#FFE066' : '#FFF');
+          playTone(540 + Math.min(300, combo * 15), 'sine', 0.12, 0.12);
+        } else if (it.kind === 'soup') {
+          heightCm += 30;
+          if (mode === 'timed') timeLeft += 5;
+          else hearts = Math.min(3, hearts + 1);
+          addFloat(mode === 'timed' ? '🍯 +30cm +5秒！' : '🍯 +30cm 補愛心！', it.x, it.y, '#FFE58A');
+          playTone(740, 'triangle', 0.2, 0.14);
+        } else if (it.kind === 'gold') {
+          rainTimer = 5;
+          heightCm += 25;
+          addFloat('🌟 歡樂湯圓雨！', it.x, it.y, '#FFD700');
+          playTone(880, 'triangle', 0.25, 0.15);
+        } else if (it.kind === 'ice') {
+          frostTimer = 3.5;
+          combo = 0;
+          addFloat('🧊 結霜減速！', it.x, it.y, '#AEE8FF');
+          playTone(260, 'sawtooth', 0.18, 0.08);
+        } else if (it.kind === 'coal') {
+          shakeTimer = 0.35;
+          combo = 0;
+          if (mode === 'timed') {
+            timeLeft = Math.max(0, timeLeft - 5);
+            addFloat('🪨 -5秒！', it.x, it.y, '#FF8A8A');
+          } else {
+            hearts--;
+            addFloat('🪨 -1愛心！', it.x, it.y, '#FF8A8A');
+            if (hearts <= 0) {
+              items.splice(i, 1);
+              finishGame();
+              return;
+            }
+          }
+          playTone(150, 'sawtooth', 0.22, 0.12);
+        }
+        items.splice(i, 1);
+        continue;
+      }
+      if (it.y > H + 40) items.splice(i, 1);
+    }
+
+    // 更新漂浮文字
+    for (let i = floats.length - 1; i >= 0; i--) {
+      floats[i].y -= 55 * dt;
+      floats[i].life -= dt * 1.1;
+      if (floats[i].life <= 0) floats.splice(i, 1);
+    }
+
+    heightVal.textContent = heightCm;
+    stageVal.textContent = getStage(heightCm).name;
+  }
+
+  function draw() {
+    ctx.save();
+    if (shakeTimer > 0) {
+      ctx.translate((Math.random() - 0.5) * 10, (Math.random() - 0.5) * 10);
+    }
+
+    // 背景漸層
+    const st = getStage(heightCm);
+    const bg = ctx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, st.top);
+    bg.addColorStop(1, st.bot);
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // 高度景物點綴
+    if (heightCm >= 1200) {
+      ctx.fillStyle = 'rgba(255,255,255,0.65)';
+      ctx.beginPath();
+      ctx.arc(W * 0.25, H * 0.24, 28, 0, Math.PI * 2);
+      ctx.arc(W * 0.29, H * 0.22, 34, 0, Math.PI * 2);
+      ctx.arc(W * 0.78, H * 0.34, 30, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    if (heightCm >= 3500) {
+      ctx.fillStyle = '#FFF4B8';
+      ctx.beginPath();
+      ctx.arc(W * 0.82, H * 0.18, 28, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // 地面
+    ctx.fillStyle = '#D99B66';
+    ctx.fillRect(0, H - 36, W, 36);
+
+    // 左側身高尺
+    ctx.fillStyle = 'rgba(255, 250, 240, 0.72)';
+    ctx.fillRect(0, 0, 38, H);
+    ctx.strokeStyle = '#C98A4B';
+    ctx.lineWidth = 1.5;
+    for (let y = 60; y < H - 30; y += 22) {
+      const longTick = (y % 66 === 0);
+      ctx.beginPath();
+      ctx.moveTo(38, y);
+      ctx.lineTo(longTick ? 18 : 28, y);
+      ctx.stroke();
+    }
+
+    // 繪製主角
+    const bodyVisualH = Math.min(H * 0.42, 60 + (heightCm - 100) * 0.12);
+    const baseY = H - 36 + player.jumpY;
+    const headY = baseY - bodyVisualH - 26;
+
+    // 條紋毛衣身體
+    ctx.fillStyle = frostTimer > 0 ? '#7CC4FA' : '#E64B3C';
+    ctx.beginPath();
+    ctx.roundRect(player.x - 20, baseY - bodyVisualH, 40, bodyVisualH, 10);
+    ctx.fill();
+    ctx.fillStyle = '#FFE394';
+    for (let y = baseY - 14; y > baseY - bodyVisualH + 4; y -= 16) {
+      ctx.fillRect(player.x - 20, y, 40, 5);
+    }
+
+    // 頭與毛帽
+    ctx.fillStyle = '#FFE2C6';
+    ctx.beginPath();
+    ctx.arc(player.x, headY, 26, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#D92332';
+    ctx.beginPath();
+    ctx.arc(player.x, headY - 8, 26, Math.PI, 0);
+    ctx.fill();
+    ctx.fillStyle = '#FFF';
+    ctx.fillRect(player.x - 26, headY - 12, 52, 7);
+    ctx.beginPath();
+    ctx.arc(player.x, headY - 34, 7, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 眼睛與張嘴
+    ctx.fillStyle = '#4A2512';
+    ctx.beginPath();
+    ctx.arc(player.x - 8, headY - 1, 3, 0, Math.PI * 2);
+    ctx.arc(player.x + 8, headY - 1, 3, 0, Math.PI * 2);
+    ctx.fill();
+    if (player.mouthOpen > 0.2) {
+      ctx.fillStyle = '#D94350';
+      ctx.beginPath();
+      ctx.ellipse(player.x, headY + 9, 8, 7, 0, 0, Math.PI * 2);
+      ctx.fill();
+    } else {
+      ctx.strokeStyle = '#4A2512';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.arc(player.x, headY + 5, 6, 0.1 * Math.PI, 0.9 * Math.PI);
+      ctx.stroke();
+    }
+
+    // 繪製掉落物
+    items.forEach(it => {
+      ctx.save();
+      ctx.translate(it.x, it.y);
+      if (it.kind === 'tangyuan') {
+        ctx.fillStyle = it.flavor.color;
+        ctx.strokeStyle = it.flavor.stroke;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.arc(0, 0, it.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#4A2512';
+        ctx.beginPath();
+        ctx.arc(-6, -2, 2.2, 0, Math.PI * 2);
+        ctx.arc(6, -2, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#4A2512';
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.arc(0, 2, 4, 0.1 * Math.PI, 0.9 * Math.PI);
+        ctx.stroke();
+      } else if (it.kind === 'gold') {
+        ctx.fillStyle = '#FFD747';
+        ctx.strokeStyle = '#FFF6C2';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(0, 0, it.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#A65200';
+        ctx.font = '900 16px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('福', 0, 6);
+      } else {
+        ctx.font = '28px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(it.kind === 'soup' ? '🍯' : it.kind === 'ice' ? '🧊' : '🪨', 0, 0);
+      }
+      ctx.restore();
+    });
+
+    // 漂浮加分字
+    floats.forEach(f => {
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, f.life);
+      ctx.font = '900 18px "Zen Maru Gothic", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.strokeStyle = 'rgba(80, 30, 10, 0.65)';
+      ctx.lineWidth = 4;
+      ctx.strokeText(f.text, f.x, f.y);
+      ctx.fillStyle = f.color;
+      ctx.fillText(f.text, f.x, f.y);
+      ctx.restore();
+    });
+
+    ctx.restore();
+  }
+
+  function loop(ts) {
+    const dt = Math.min(0.05, (ts - lastTs) / 1000);
+    lastTs = ts;
+    update(dt);
+    draw();
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(ts => { lastTs = ts; loop(ts); });
+})();
+</script>
+</body>
+</html>
